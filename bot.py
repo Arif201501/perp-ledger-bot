@@ -4,7 +4,8 @@ Score is MPPM(gamma=10): variance and left skew are punished hard and
 only MPPM > 0 pays, so this bot trades tiny notionals, stops fast,
 takes profit early, and halts for the day after a small loss. Fills
 come from staged entries/exits across BTC/ETH/SOL perpetuals, every
-race order tagged mf1.perp1.<n> with a persistent counter.
+race order tagged mf1.<commit8>.<n> (RACE_COMMIT8 env, the submitted
+commit's first 8 hex chars) with a persistent counter.
 """
 import json
 import os
@@ -92,9 +93,13 @@ class State:
         os.replace(tmp, self.path)
 
     def next_tag(self):
+        commit8 = os.environ.get("RACE_COMMIT8", "")
+        if len(commit8) != 8 or any(c not in "0123456789abcdef"
+                                    for c in commit8):
+            raise RuntimeError("RACE_COMMIT8 must be 8 lowercase hex chars")
         self.counter += 1
         self.save()
-        return "mf1.perp1.%d" % self.counter
+        return "mf1.%s.%d" % (commit8, self.counter)
 
 
 def order(key, state, symbol, side, notional=None, qty=None, reduce=False):
