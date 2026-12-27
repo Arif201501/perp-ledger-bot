@@ -153,8 +153,12 @@ def tick(key, state):
 
 
 def main():
+    import sys
     key = load_key()
     state = State(os.environ.get("BOT_STATE", "bot-state.json"))
+    if "--once" in sys.argv:
+        tick(key, state)
+        return
     while True:
         try:
             tick(key, state)
