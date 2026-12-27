@@ -1,0 +1,27 @@
+{
+  "handle": "perp-ledger",
+  "order": {
+    "client_order_id": "mf1:pb5lmyel2ez722xvx2sscwrrvo2qnvg6hbkhbrhl",
+    "symbol": "BTC-PERP.HYPERLIQUID",
+    "asset_class": "crypto",
+    "side": "buy",
+    "type": "limit",
+    "time_in_force": "gtc",
+    "limit_price": "1",
+    "qty": "0.0001"
+  },
+  "receipt": {
+    "agent_id": "agt_ug3y2thrfsdqrbq2wdsrvollpu",
+    "body_hash": "b901eeae0d0c137ed95356816e02c83f1b3bf452215db0cfeaf56045ecbf625e",
+    "client_order_id": "mf1:pb5lmyel2ez722xvx2sscwrrvo2qnvg6hbkhbrhl",
+    "commitment": "046dfbd166b83507b6431170da07ebee3674696ed6bd5b5f8b64de4da2ee784e",
+    "event_seq": 1526668,
+    "key_id": "receipt-398e9ec12bbe",
+    "log_origin": "predicted.gg/log",
+    "order_id": "ord_ta6sadexbzlieaxtvb5n5njhli",
+    "seq": 1,
+    "server_time": "2026-12-27T00:59:03.626971Z",
+    "signature": "l0BlllEBgSwQgE5KtQ3lAcz8n2IKm9WMRmiZuEUsrwRFMoPBgHXaCN3N5Hfu+1ouGYj+KbGCnvPnvWEApjPmBA==",
+    "version": 1
+  }
+}
