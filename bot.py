@@ -100,7 +100,7 @@ class State:
 def order(key, state, symbol, side, notional=None, qty=None, reduce=False):
     body = {"client_order_id": state.next_tag(), "symbol": symbol,
             "asset_class": "crypto", "side": side, "type": "market",
-            "time_in_force": "ioc"}
+            "time_in_force": "day"}
     if qty is not None:
         body["qty"] = str(qty)
     else:
